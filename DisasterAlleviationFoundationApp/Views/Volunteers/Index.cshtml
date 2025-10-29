@@ -1,0 +1,291 @@
+﻿@model IEnumerable<DisasterAlleviationFoundationApp.Models.Volunteer>
+
+@{
+    ViewData["Title"] = "Volunteers";
+}
+
+<div class="container mt-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 text-primary">Volunteers</h1>
+            <p class="text-muted">Manage volunteer assignments and roles</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> Assign Volunteer
+        </a>
+    </div>
+
+    <!-- Volunteers Grid -->
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h6 class="card-title mb-0">Volunteer #@item.UserID</h6>
+                        <span class="badge @GetRoleBadgeClass(item.Role)">@Html.DisplayFor(modelItem => item.Role)</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="volunteer-info">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-project-diagram text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted">Project</small>
+                                    <div class="fw-semibold">Project #@Html.DisplayFor(modelItem => item.ProjectID)</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-user-tag text-success me-2"></i>
+                                <div>
+                                    <small class="text-muted">Role</small>
+                                    <div>@Html.DisplayFor(modelItem => item.Role)</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-calendar-alt text-warning me-2"></i>
+                                <div>
+                                    <small class="text-muted">Joined</small>
+                                    <div>@Html.DisplayFor(modelItem => item.JoinDate)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="btn-group w-100" role="group">
+                            <a asp-action="Details" asp-route-id="@item.UserID"
+                               class="btn btn-outline-info btn-sm" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.UserID"
+                               class="btn btn-outline-warning btn-sm" title="Edit Assignment">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.UserID"
+                               class="btn btn-outline-danger btn-sm" title="Remove Volunteer">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Empty State -->
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-hands-helping fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No Volunteers Assigned</h4>
+            <p class="text-muted">Start by assigning volunteers to projects.</p>
+            <a asp-action="Create" class="btn btn-primary mt-2">
+                <i class="fas fa-user-plus"></i> Assign First Volunteer
+            </a>
+        </div>
+    }
+
+    <!-- Table View (Alternative) -->
+    @if (Model.Any())
+    {
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Volunteer List</h5>
+                <span class="badge bg-primary">@Model.Count() Volunteers</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>
+                                    <i class="fas fa-id-card text-primary"></i>
+                                    Volunteer ID
+                                </th>
+                                <th>
+                                    <i class="fas fa-project-diagram text-success"></i>
+                                    Project
+                                </th>
+                                <th>
+                                    <i class="fas fa-user-tag text-warning"></i>
+                                    Role
+                                </th>
+                                <th>
+                                    <i class="fas fa-calendar-alt text-info"></i>
+                                    Join Date
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-cogs text-secondary"></i>
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>#@item.UserID</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark">
+                                            <i class="fas fa-project-diagram me-1"></i>
+                                            Project #@Html.DisplayFor(modelItem => item.ProjectID)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge @GetRoleBadgeClass(item.Role)">
+                                            @Html.DisplayFor(modelItem => item.Role)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@Html.DisplayFor(modelItem => item.JoinDate)</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.UserID"
+                                               class="btn btn-outline-info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.UserID"
+                                               class="btn btn-outline-warning" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.UserID"
+                                               class="btn btn-outline-danger" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Volunteer Statistics -->
+    @if (Model.Any())
+    {
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Total Volunteers</h6>
+                                <h4>@Model.Count()</h4>
+                            </div>
+                            <i class="fas fa-users fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Active Projects</h6>
+                                <h4>@Model.Select(v => v.ProjectID).Distinct().Count()</h4>
+                            </div>
+                            <i class="fas fa-project-diagram fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">This Month</h6>
+                                <h4>@Model.Count(v => v.JoinDate.Month == DateTime.Now.Month)</h4>
+                            </div>
+                            <i class="fas fa-calendar-plus fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Different Roles</h6>
+                                <h4>@Model.Select(v => v.Role).Distinct().Count()</h4>
+                            </div>
+                            <i class="fas fa-user-tag fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    public string GetRoleBadgeClass(string role)
+    {
+        return role?.ToLower() switch
+        {
+            "team lead" or "lead" => "bg-danger",
+            "coordinator" => "bg-warning",
+            "field worker" => "bg-success",
+            "logistics" => "bg-info",
+            "medical" => "bg-primary",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+    .card-header {
+        border-bottom: 1px solid #e3e6f0;
+        background-color: #f8f9fc !important;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.35em 0.65em;
+    }
+
+    .btn-group .btn {
+        border-radius: 5px;
+    }
+
+    .volunteer-info .fw-semibold {
+        font-weight: 600;
+    }
+
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .summary-card {
+        border-radius: 10px;
+    }
+</style>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
